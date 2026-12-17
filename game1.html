@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1f12">
+  <title>Игра 1 ✦ Дуэт + Голосование</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page" id="app">
+    <div class="row between">
+      <a class="btn ghost" href="index.html">← Меню</a>
+      <span class="chip" id="stepChip">Игра 1</span>
+    </div>
+
+    <!-- 1. Участники -->
+    <section class="glass stack center" data-phase="setup">
+      <span class="eyebrow">Шаг 1</span>
+      <h1>Дуэт + Голосование</h1>
+      <p class="muted">Добавьте участников (минимум 4, чтобы у каждого было за кого голосовать). Каждый рисует свою половину общей картинки, а потом все голосуют за лучший дуэт.</p>
+      <form class="row center" id="addForm" style="width:min(420px,100%);flex-wrap:nowrap">
+        <input class="input" id="nameInput" maxlength="18" placeholder="Имя участника" autocomplete="off" aria-label="Имя участника">
+        <button class="btn" type="submit">Добавить</button>
+      </form>
+      <ul class="player-list" id="playerList" style="justify-content:center"></ul>
+      <p class="muted"><span id="playerCount" class="mono">0</span> участников</p>
+      <button class="btn big glow" id="startBtn" disabled>Начать рисование</button>
+    </section>
+
+    <!-- 2. Передача устройства -->
+    <section class="glass stack center" data-phase="handoff" hidden>
+      <span class="eyebrow">Передай устройство</span>
+      <div id="handoffAvatar"></div>
+      <h1 id="handoffName">—</h1>
+      <p class="muted" id="handoffInfo"></p>
+      <p class="muted">Остальные — не подглядывайте! 🙈</p>
+      <button class="btn big glow" id="handoffBtn">Я готов(а)</button>
+    </section>
+
+    <!-- 3. Рисование -->
+    <section class="glass stack center" data-phase="drawing" hidden>
+      <span class="eyebrow" id="halfLabel">Твоя половина</span>
+      <div class="theme-banner" style="padding:var(--sp-4)"><span class="deco a">🎁</span><span class="deco b">⭐</span><span class="theme-text" id="themeText" style="font-size:clamp(1.4rem,5vw,2.4rem)">…</span></div>
+      <div class="timer" id="timer">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d77a"/><stop offset="1" stop-color="#c9302c"/></linearGradient></defs>
+          <circle class="ring-bg" cx="60" cy="60" r="52"/>
+          <circle class="ring" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="0"/>
+        </svg>
+        <div class="time" id="timeText">1:00</div>
+      </div>
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="drawCanvas" aria-label="Холст для рисования"></canvas>
+        <span class="half-label" id="guideLabel"></span>
+      </div>
+      <div class="palette" id="palette" role="radiogroup" aria-label="Цвет"></div>
+      <div class="brush-row">
+        <span class="muted">Кисть</span>
+        <input type="range" id="brushSize" min="2" max="36" value="8" aria-label="Размер кисти">
+        <button class="btn ghost" id="eraserBtn" type="button">Ластик</button>
+        <button class="btn ghost" id="clearBtn" type="button">Очистить</button>
+      </div>
+      <button class="btn big glow" id="submitBtn">Готово</button>
+    </section>
+
+    <!-- 4. Галерея -->
+    <section class="glass stack center" data-phase="gallery" hidden>
+      <span class="eyebrow">Галерея дуэтов</span>
+      <h2 id="galleryTheme"></h2>
+      <div class="carousel" id="carousel"></div>
+      <div class="carousel-nav">
+        <button class="btn ghost" id="prevBtn" aria-label="Назад">←</button>
+        <div class="dots" id="dots"></div>
+        <button class="btn ghost" id="nextBtn" aria-label="Вперёд">→</button>
+      </div>
+      <button class="btn big glow" id="toVoteBtn">Перейти к голосованию</button>
+    </section>
+
+    <!-- 5. Голосование (по очереди) -->
+    <section class="glass stack" data-phase="voting" hidden>
+      <div class="center stack">
+        <span class="eyebrow">Голосование</span>
+        <h2 id="voterName">—</h2>
+        <p class="muted" id="voterHint">Выбери лучший дуэт. За свою пару голосовать нельзя.</p>
+      </div>
+      <div class="vote-grid" id="voteGrid"></div>
+    </section>
+
+    <!-- 6. Результаты -->
+    <section class="glass stack center" data-phase="results" hidden>
+      <span class="eyebrow">Победитель</span>
+      <h1 id="winnerName">—</h1>
+      <div class="merged" id="winnerImg"></div>
+      <div class="bars" id="finalBars" style="width:100%"></div>
+      <button class="btn big" id="resetBtn">Играть снова</button>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/game1.js"></script>
+</body>
+</html>
